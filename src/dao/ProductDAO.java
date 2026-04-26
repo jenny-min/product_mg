@@ -54,4 +54,29 @@ public class ProductDAO {
         }
         return products;
     }
+
+    //Cập nhật
+    public void updateProduct(Product product) {
+        String sql = "UPDATE product SET name=?, price=?, quantity=? WHERE id=?";
+
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ) {
+            ps.setString(1,product.getName());
+            ps.setDouble(2, product.getPrice());
+            ps.setInt(3, product.getQuantity());
+            ps.setInt(4, product.getId());
+
+            int rows = ps.executeUpdate();
+
+            if (rows > 0) {
+                System.out.println("Cập nhật sản phẩm thành công!");
+            } else {
+                System.out.println("Không tìm thấy sản phẩm có id " + product.getId());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
