@@ -2,6 +2,7 @@ package service;
 
 import dao.ProductDAO;
 import model.Product;
+import validator.ProductValidator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,13 @@ public class ProductService {
     //Thêm sản phẩm
     public void  addProduct(String name, double price, int quantity){
         Product p = new Product(name, price, quantity);
-        productDAO.addProduct(p);
+
+        try {
+            ProductValidator.validate(p);
+            productDAO.addProduct(p);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     //Lấy danh sách
@@ -24,6 +31,22 @@ public class ProductService {
     public void updateProduct(int id, String name, double price, int quantity){
         Product p = new Product(name, price, quantity);
         p.setId(id);
-        productDAO.updateProduct(p);
+
+        try {
+            ProductValidator.validate(p);
+            productDAO.updateProduct(p);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    //Xóa sản phẩm
+    public void deleteProduct(int id){
+        try {
+            ProductValidator.validateId(id);
+            productDAO.deleteProduct(id);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
